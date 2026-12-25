@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "id": "octopus-lead",
+  "name": "八爪鱼 · 线索获取、分配与跟进",
+  "homeDiagramId": "lead",
+  "tables": [
+    {
+      "id": "catalog",
+      "name": "功能清单",
+      "items": [
+        { "id": "i-core", "name": "核心功能" },
+        { "id": "i-a01", "code": "A01", "name": "用户中心", "parentId": "i-core" },
+        { "id": "i-a01-01", "code": "A01.01", "name": "自然人识别与 One ID 建立", "parentId": "i-a01" },
+        { "id": "i-a07", "code": "A07", "name": "线索中心", "parentId": "i-core" },
+        { "id": "i-a07-01", "code": "A07.01", "name": "全渠道线索接收与回执", "parentId": "i-a07" },
+        { "id": "i-a07-02", "code": "A07.02", "name": "数据清洗与质量标记", "parentId": "i-a07" },
+        { "id": "i-a07-03", "code": "A07.03", "name": "线索与自然人关联", "parentId": "i-a07" },
+        { "id": "i-lead", "name": "线索相关" },
+        { "id": "i-b03", "code": "B03", "name": "线索获取", "parentId": "i-lead" },
+        { "id": "i-b03-05", "code": "B03.05", "name": "市场活动留资接入", "parentId": "i-b03" },
+        { "id": "i-b03-06", "code": "B03.06", "name": "门店自建线索", "parentId": "i-b03" },
+        { "id": "i-b03-07", "code": "B03.07", "name": "第三方渠道线索接入", "parentId": "i-b03" },
+        { "id": "i-b03-08", "code": "B03.08", "name": "Excel 批量导入", "parentId": "i-b03" },
+        { "id": "i-b03-13", "code": "B03.13", "name": "重复提交识别与线索合并", "parentId": "i-b03" },
+        { "id": "i-b18", "code": "B18", "name": "线索分配", "parentId": "i-lead" },
+        { "id": "i-b18-02", "code": "B18.02", "name": "门店分配与划转", "parentId": "i-b18" },
+        { "id": "i-b18-03", "code": "B18.03", "name": "Fellow 首次派发与直接承接", "parentId": "i-b18" },
+        { "id": "i-b08", "code": "B08", "name": "Fellow", "parentId": "i-lead" },
+        { "id": "i-b08-01", "code": "B08.01", "name": "CEC 外呼受理与结果回传", "parentId": "i-b08" },
+        { "id": "i-b12", "code": "B12", "name": "线索跟进", "parentId": "i-lead" },
+        { "id": "i-b12-01", "code": "B12.01", "name": "店长分配产品专家", "parentId": "i-b12" },
+        { "id": "i-b12-02", "code": "B12.02", "name": "销售任务与接触跟进", "parentId": "i-b12" },
+        { "id": "i-b19", "code": "B19", "name": "线索归档", "parentId": "i-lead" },
+        { "id": "i-b19-01", "code": "B19.01", "name": "销售线索归档与历史查询", "parentId": "i-b19" },
+        { "id": "i-vehicle", "name": "车辆相关" },
+        { "id": "i-b04", "code": "B04", "name": "试乘试驾", "parentId": "i-vehicle" },
+        { "id": "i-b06", "code": "B06", "name": "整车零售", "parentId": "i-vehicle" },
+        { "id": "i-b06-02", "code": "B06.02", "name": "建单及订金状态", "parentId": "i-b06" }
+      ]
+    }
+  ],
+  "cardTypes": [
+    {
+      "id": "user",
+      "name": "用户操作",
+      "color": "#ead16e",
+      "badge": "用户操作",
+      "fields": [
+        { "id": "feature", "label": "功能", "type": "ref", "tableId": "catalog", "multiple": true },
+        { "id": "actor", "label": "操作方", "type": "text" },
+        { "id": "description", "label": "说明", "type": "longtext" },
+        { "id": "boundary", "label": "边界", "type": "longtext" }
+      ],
+      "displayFields": ["feature", "actor", "description"]
+    },
+    {
+      "id": "business",
+      "name": "业务操作",
+      "color": "#7792b2",
+      "badge": "业务操作",
+      "fields": [
+        { "id": "feature", "label": "功能", "type": "ref", "tableId": "catalog", "multiple": true },
+        { "id": "actor", "label": "操作方", "type": "text" },
+        { "id": "description", "label": "说明", "type": "longtext" },
+        { "id": "outcomes", "label": "结果", "type": "branches" },
+        { "id": "boundary", "label": "边界", "type": "longtext" }
+      ],
+      "displayFields": ["feature", "actor", "description", "outcomes"]
+    },
+    {
+      "id": "system",
+      "name": "系统操作",
+      "color": "#546773",
+      "badge": "系统操作",
+      "fields": [
+        { "id": "feature", "label": "功能", "type": "ref", "tableId": "catalog", "multiple": true },
+        { "id": "actor", "label": "执行系统", "type": "text" },
+        { "id": "trigger", "label": "触发条件", "type": "text" },
+        { "id": "rule", "label": "处理规则", "type": "longtext" },
+        { "id": "outcomes", "label": "分支", "type": "branches" },
+        { "id": "effect", "label": "处理结果", "type": "longtext" },
+        { "id": "boundary", "label": "边界", "type": "longtext" }
+      ],
+      "displayFields": ["feature", "rule", "outcomes", "effect"]
+    },
+    {
+      "id": "api",
+      "name": "API 接口",
+      "color": "#78648f",
+      "badge": "API 接口",
+      "fields": [
+        { "id": "feature", "label": "功能", "type": "ref", "tableId": "catalog", "multiple": true },
+        { "id": "endpoints", "label": "接口两端", "type": "endpoints" },
+        { "id": "exchange", "label": "交换内容", "type": "kv" },
+        { "id": "boundary", "label": "边界", "type": "longtext" }
+      ],
+      "displayFields": ["feature", "endpoints", "exchange"]
+    },
+    {
+      "id": "result",
+      "name": "承接结果",
+      "color": "#8a8f98",
+      "badge": "承接结果",
+      "fields": [
+        { "id": "condition", "label": "条件", "type": "text" },
+        { "id": "note", "label": "说明", "type": "longtext" }
+      ],
+      "displayFields": ["condition", "note"]
+    }
+  ],
+  "edgeTypes": [
+    { "id": "flow", "name": "通常", "color": "#1f2430", "dashed": false },
+    { "id": "pass", "name": "通过", "color": "#16a34a", "dashed": false, "icon": "check" },
+    { "id": "wait", "name": "待定", "color": "#c58d00", "dashed": false, "icon": "clock" },
+    { "id": "stop", "name": "停止", "color": "#ef4444", "dashed": false, "icon": "stop" }
+  ],
+  "diagrams": [
+    {
+      "id": "lead",
+      "name": "线索获取与分配",
+      "views": [
+        { "id": "v-get", "name": "线索获取", "x": -40, "y": -40, "width": 3320, "height": 1800 },
+        { "id": "v-assign", "name": "线索分配", "x": 3320, "y": 200, "width": 2000, "height": 2700 },
+        { "id": "v-follow", "name": "线索跟进", "x": 3780, "y": 200, "width": 2460, "height": 2700 }
+      ],
+      "nodes": [
+        {
+          "id": "event", "typeId": "user", "title": "活动扫码留资", "x": 0, "y": 0,
+          "values": {
+            "feature": ["i-b03-05"],
+            "actor": "客户本人",
+            "description": "客户扫描展厅活动码，填写联系方式并提交。只填写“想试驾”仍是普通留资；实际提交预约，才进入预约门店的承接流程。",
+            "boundary": "提交资料不等于已经分配跟进人，也不代表首次联系已经发生。"
+          }
+        },
+        {
+          "id": "store", "typeId": "business", "title": "门店员工自建", "x": 0, "y": 360,
+          "values": {
+            "feature": ["i-b03-06"],
+            "actor": "门店产品专家",
+            "description": "客户实际到店后，接待的产品专家录入客户资料和联系方式，记录录入人、当时门店和时间。",
+            "boundary": "录入人和当前跟进人分开记录。"
+          }
+        },
+        {
+          "id": "partner", "typeId": "system", "title": "第三方渠道推送", "x": 0, "y": 720,
+          "values": {
+            "feature": ["i-b03-07"],
+            "actor": "第三方渠道系统",
+            "trigger": "客户提交资料，或渠道未及时收到回执",
+            "rule": "渠道传入原始资料及来源。超时后可能再次发送同一份资料。",
+            "effect": "进入渠道接收接口。"
+          }
+        },
+        {
+          "id": "import", "typeId": "business", "title": "手工导入留资", "x": 0, "y": 1080,
+          "values": {
+            "feature": ["i-b03-08"],
+            "actor": "导入人员（岗位待确认）",
+            "description": "导入人员提交留资表格。系统收到资料后再保留原件、校验联系方式；人工提交和系统校验是两个不同的动作。"
+          }
+        },
+        {
+          "id": "intakeContract", "typeId": "api", "title": "提交渠道留资", "x": 480, "y": 540,
+          "values": {
+            "feature": ["i-a07-01"],
+            "endpoints": { "from": "留资渠道", "to": "A07 线索中心" },
+            "exchange": [
+              { "key": "请求内容", "value": "本次留资原件及渠道来源" },
+              { "key": "接收回执", "value": "已接收这次提交，不代表资料有效。" }
+            ],
+            "boundary": "每次提交先留存原件，重传也保留接收记录。这里只说明业务交互，不指定新系统的路径、响应字段、错误码或重试策略。"
+          }
+        },
+        {
+          "id": "receive", "typeId": "system", "title": "原始接收", "x": 960, "y": 540,
+          "values": {
+            "feature": ["i-a07-01"],
+            "actor": "A07 线索中心",
+            "trigger": "收到渠道提交",
+            "rule": "每次提交先保留原件，包括资料有误和渠道重传。",
+            "effect": "一条原始接收记录；渠道收到接收回执。"
+          }
+        },
+        {
+          "id": "quality", "typeId": "system", "title": "校验联系方式", "x": 1440, "y": 540,
+          "values": {
+            "feature": ["i-a07-02"],
+            "actor": "A07 线索中心",
+            "trigger": "本次留资的原件已保存",
+            "rule": "手机号、微信号等标识，有一项有效即可继续。",
+            "outcomes": [
+              { "id": "valid", "condition": "至少一项有效", "outcome": "继续识别重传", "edgeTypeId": "pass" },
+              { "id": "invalid", "condition": "全部无效", "outcome": "保留原件并停止", "edgeTypeId": "stop" }
+            ],
+            "effect": "本次校验结果、有误字段及原因",
+            "boundary": "手机号格式有误但微信号有效，仍可继续。判定无效不是删除记录。"
+          }
+        },
+        {
+          "id": "invalid", "typeId": "system", "title": "无有效联系方式", "x": 1440, "y": 960,
+          "values": {
+            "feature": ["i-a07-02"],
+            "actor": "A07 线索中心",
+            "trigger": "全部联系标识均无效",
+            "rule": "保留原始资料和校验原因。",
+            "effect": "停止，不判重、不派单。"
+          }
+        },
+        {
+          "id": "check", "typeId": "system", "title": "识别重复提交", "x": 1920, "y": 540,
+          "values": {
+            "feature": ["i-b03-13"],
+            "actor": "B03 线索获取",
+            "trigger": "至少有一种有效联系方式",
+            "rule": "区分同一份资料被重传，还是客户又一次主动留资。",
+            "outcomes": [
+              { "id": "real", "condition": "真实留资", "outcome": "识别身份，同时判断合并", "edgeTypeId": "pass" },
+              { "id": "retry", "condition": "渠道重传", "outcome": "保留记录并停止", "edgeTypeId": "stop" }
+            ],
+            "effect": "保留重传判断结果。"
+          }
+        },
+        {
+          "id": "retry", "typeId": "system", "title": "记录渠道重传", "x": 1920, "y": 960,
+          "values": {
+            "feature": ["i-b03-13"],
+            "actor": "B03 线索获取",
+            "trigger": "确认是同一份资料重传",
+            "rule": "保留本次接收记录，不覆盖原记录。",
+            "effect": "不重复生成待派线索。"
+          }
+        },
+        {
+          "id": "identity", "typeId": "system", "title": "取得 One ID", "x": 2400, "y": 300,
+          "values": {
+            "feature": ["i-a01-01", "i-a07-03"],
+            "actor": "A01 用户中心 / A07 线索中心",
+            "trigger": "确认是真实留资",
+            "rule": "按有效标识匹配自然人，已有身份复用，未匹配则新建。",
+            "effect": "A07 关联本次留资。合并判断不等待此结果。"
+          }
+        },
+        {
+          "id": "merge", "typeId": "system", "title": "判断是否合并", "x": 2400, "y": 760,
+          "values": {
+            "feature": ["i-b03-13"],
+            "actor": "B03 线索获取",
+            "trigger": "确认是真实留资",
+            "rule": "同一用户是否在同一时间窗口内，先后通过不同渠道主动留资？",
+            "outcomes": [
+              { "id": "miss", "condition": "未命中 · 不合并", "outcome": "继续原流程", "edgeTypeId": "pass" },
+              { "id": "hit", "condition": "命中 · 合并", "outcome": "线索合并，到此结束", "edgeTypeId": "stop" }
+            ],
+            "effect": "命中时并入原线索；未命中时按来源继续。"
+          }
+        },
+        {
+          "id": "applyMerge", "typeId": "system", "title": "线索合并", "x": 2400, "y": 1260,
+          "values": {
+            "feature": ["i-b03-13"],
+            "actor": "B03 线索获取",
+            "trigger": "命中跨渠道重复留资",
+            "rule": "只保留时间窗口内第一次留资作为业务线索。",
+            "effect": "本次资料并入原线索，原负责人不变，不发起新的分配或跟进。"
+          }
+        },
+        {
+          "id": "first-call", "typeId": "result", "title": "总部 Fellow 首接", "x": 2880, "y": 600,
+          "values": {
+            "condition": "普通留资 · 未命中合并",
+            "note": "新开跟进，安排首次联系。新留资首接；已归档的旧意向不重开。"
+          }
+        },
+        {
+          "id": "appointment", "typeId": "result", "title": "预约门店店长承接", "x": 2880, "y": 900,
+          "values": {
+            "condition": "活动扫码 · 已实际提交预约",
+            "note": "保留预约和活动来源，跳过首次邀约。"
+          }
+        },
+        {
+          "id": "store-intake", "typeId": "result", "title": "门店自建留资", "x": 2880, "y": 1200,
+          "values": {
+            "condition": "未合并 · 门店录入",
+            "note": "核对本店跟进人。接收资料后按已有跟进关系确定负责人。"
+          }
+        },
+        {
+          "id": "fellow", "typeId": "system", "title": "普通留资交 Fellow", "x": 3360, "y": 300,
+          "values": {
+            "feature": ["i-b18-03"],
+            "trigger": "只承接未命中合并的普通留资。",
+            "rule": "安排首次联系，确认意向与承接门店。",
+            "effect": "已合并的补充资料直接归原跟进人，不进入首派。",
+            "boundary": "渠道重传或无有效联系方式的提交已在获取阶段停止。"
+          }
+        },
+        {
+          "id": "checkCall", "typeId": "business", "title": "Fellow 跟进", "x": 3840, "y": 300,
+          "values": {
+            "feature": ["i-b08-01"],
+            "actor": "总部 Fellow",
+            "description": "联系客户并记录意向。",
+            "outcomes": [
+              { "id": "success", "condition": "成功", "outcome": "确认意向与承接门店", "edgeTypeId": "pass" },
+              { "id": "pending", "condition": "待定", "outcome": "继续跟进", "edgeTypeId": "wait" },
+              { "id": "fail", "condition": "失败", "outcome": "线索归档", "edgeTypeId": "stop" }
+            ],
+            "boundary": "已有具体门店预约的客户由门店直接联系。"
+          }
+        },
+        {
+          "id": "consult", "typeId": "business", "title": "确认意向与承接门店", "x": 4320, "y": 300,
+          "values": {
+            "feature": ["i-b08-01"],
+            "actor": "总部 Fellow",
+            "description": "Fellow 与客户沟通并记录结果。需要门店跟进时，确认实际承接门店，由 B18 完成交接。",
+            "boundary": "仅勾选意向门店、仅有定位或表示想试驾，都不等于已确认承接门店。"
+          }
+        },
+        {
+          "id": "archive", "typeId": "system", "title": "线索归档", "x": 4320, "y": 760,
+          "values": {
+            "feature": ["i-b19-01"],
+            "trigger": "本条线索的失败终点。",
+            "rule": "Fellow 或产品专家确认本条线索失败时归档。",
+            "effect": "结束这条线索的生命周期，保留历史。",
+            "boundary": "归档的是线索，不是用户，也不关闭该用户的其他线索。"
+          }
+        },
+        {
+          "id": "manager", "typeId": "system", "title": "派给承接门店店长", "x": 4320, "y": 1100,
+          "values": {
+            "feature": ["i-b18-02"],
+            "trigger": "Fellow 转交用已确认的门店；直接预约用客户选定的门店。",
+            "rule": "使用这次交接对应的门店，两种入口复用同一个店长接收步骤。",
+            "effect": "店长接收后，在本店指派产品专家。",
+            "boundary": "此步只确定门店和店长，还没有确定具体的产品专家。"
+          }
+        },
+        {
+          "id": "appoint", "typeId": "business", "title": "指派本店产品专家", "x": 4800, "y": 1100,
+          "values": {
+            "feature": ["i-b12-01"],
+            "actor": "门店店长",
+            "description": "店长收到 Fellow 转交或 C App 预约后，指派本店的产品专家。",
+            "boundary": "门店自建不经过店长转派。"
+          }
+        },
+        {
+          "id": "follow", "typeId": "business", "title": "产品专家跟进", "x": 5280, "y": 1100,
+          "values": {
+            "feature": ["i-b12-02"],
+            "actor": "负责的产品专家",
+            "description": "记录本次沟通结果及下一步。",
+            "outcomes": [
+              { "id": "success", "condition": "成功", "outcome": "进入线索试驾", "edgeTypeId": "pass" },
+              { "id": "pending", "condition": "待定", "outcome": "继续跟进", "edgeTypeId": "wait" },
+              { "id": "fail", "condition": "失败", "outcome": "线索归档", "edgeTypeId": "stop" }
+            ],
+            "boundary": "本版不拆预约和试驾完成，不将暂时未成交作为归档条件。"
+          }
+        },
+        {
+          "id": "drove", "typeId": "system", "title": "线索试驾", "x": 5760, "y": 1100,
+          "values": {
+            "feature": ["i-b04"],
+            "trigger": "产品专家跟进的成功出口。",
+            "rule": "产品专家引导客户试驾。",
+            "effect": "进入线索试驾，本版不拆分预约与完成。",
+            "boundary": "进入这个环节不等于已完成试驾或成交。"
+          }
+        },
+        {
+          "id": "gate", "typeId": "system", "title": "本店是否已有跟进人？", "x": 3360, "y": 1600,
+          "values": {
+            "feature": ["i-b03-06"],
+            "trigger": "核对本店现有产品专家跟进关系。",
+            "rule": "先保留录入资料并检查合并；未合并才进入本店分配。",
+            "outcomes": [
+              { "id": "none", "condition": "本店无人跟进", "outcome": "录入人跟进", "edgeTypeId": "pass" },
+              { "id": "occupied", "condition": "本店已有跟进人", "outcome": "原产品专家跟进", "edgeTypeId": "flow" }
+            ],
+            "effect": "无人跟进由录入人负责，已有跟进人则沿用。",
+            "boundary": "已合并的录入只是原线索的补充，不发起新的分配。"
+          }
+        },
+        {
+          "id": "recorder", "typeId": "business", "title": "录入人跟进", "x": 3840, "y": 1600,
+          "values": {
+            "feature": ["i-b03-06"],
+            "actor": "录入的产品专家",
+            "description": "保留录入资料，由录入人接手本店跟进。",
+            "boundary": "不需要再经 Fellow 或店长转派。"
+          }
+        },
+        {
+          "id": "owner", "typeId": "business", "title": "原产品专家跟进", "x": 3840, "y": 2000,
+          "values": {
+            "feature": ["i-b03-06"],
+            "actor": "本店原产品专家",
+            "description": "录入资料保留，原产品专家继续负责。",
+            "boundary": "录入人不是原负责人时，不因本次录入而接管。"
+          }
+        },
+        {
+          "id": "onlineOrder", "typeId": "user", "title": "客户已线上下单", "x": 3360, "y": 2440,
+          "values": {
+            "feature": ["i-b06-02"],
+            "actor": "客户",
+            "description": "以已提交的线上订单为依据；保留线索及关联订单，无需等待定金到账。",
+            "boundary": "下单不等于付清定金或交车。"
+          }
+        },
+        {
+          "id": "orders", "typeId": "result", "title": "订单业务承接", "x": 3840, "y": 2440,
+          "values": {
+            "condition": "已有线上订单 · 跳过首派",
+            "note": "核实并保留线索及关联订单，无需等待定金到账。线上下单不等于付款或交车。"
+          }
+        },
+        {
+          "id": "deposit", "typeId": "system", "title": "确认线索已下定", "x": 4320, "y": 2440,
+          "values": {
+            "feature": ["i-b06-02"],
+            "trigger": "关联订单的定金支付成功，才记为已下定；不要求先试驾。",
+            "rule": "分别读取订单创建时间与定金支付成功时间。只有后者成立才确认下定。",
+            "effect": "关联本次购车意向，进入线索下定阶段。",
+            "boundary": "仅提交订单不算已下定；下定也不等于已经交车。"
+          }
+        }
+      ],
+      "edges": [
+        { "id": "e-event-contract", "source": "event", "target": "intakeContract", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-store-contract", "source": "store", "target": "intakeContract", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-partner-contract", "source": "partner", "target": "intakeContract", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-import-contract", "source": "import", "target": "intakeContract", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-contract-receive", "source": "intakeContract", "target": "receive", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-receive-quality", "source": "receive", "target": "quality", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-quality-check", "source": "quality", "target": "check", "fromSide": "right", "toSide": "left", "sourceBranchId": "valid" },
+        { "id": "e-quality-invalid", "source": "quality", "target": "invalid", "fromSide": "bottom", "toSide": "top", "sourceBranchId": "invalid" },
+        { "id": "e-check-identity", "source": "check", "target": "identity", "fromSide": "right", "toSide": "left", "sourceBranchId": "real" },
+        { "id": "e-check-merge", "source": "check", "target": "merge", "fromSide": "right", "toSide": "left", "sourceBranchId": "real" },
+        { "id": "e-check-retry", "source": "check", "target": "retry", "fromSide": "bottom", "toSide": "top", "sourceBranchId": "retry" },
+        { "id": "e-merge-applymerge", "source": "merge", "target": "applyMerge", "fromSide": "bottom", "toSide": "top", "sourceBranchId": "hit" },
+        { "id": "e-merge-firstcall", "source": "merge", "target": "first-call", "fromSide": "right", "toSide": "left", "sourceBranchId": "miss" },
+        { "id": "e-merge-appointment", "source": "merge", "target": "appointment", "fromSide": "right", "toSide": "left", "sourceBranchId": "miss" },
+        { "id": "e-merge-storeintake", "source": "merge", "target": "store-intake", "fromSide": "right", "toSide": "left", "sourceBranchId": "miss" },
+        { "id": "e-firstcall-fellow", "source": "first-call", "target": "fellow", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-appointment-manager", "source": "appointment", "target": "manager", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-storeintake-gate", "source": "store-intake", "target": "gate", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-fellow-checkcall", "source": "fellow", "target": "checkCall", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-checkcall-consult", "source": "checkCall", "target": "consult", "fromSide": "right", "toSide": "left", "sourceBranchId": "success" },
+        { "id": "e-checkcall-wait", "source": "checkCall", "target": "checkCall", "fromSide": "top", "toSide": "left", "sourceBranchId": "pending" },
+        { "id": "e-checkcall-archive", "source": "checkCall", "target": "archive", "fromSide": "bottom", "toSide": "top", "sourceBranchId": "fail" },
+        { "id": "e-consult-manager", "source": "consult", "target": "manager", "fromSide": "bottom", "toSide": "top", "typeId": "pass" },
+        { "id": "e-manager-appoint", "source": "manager", "target": "appoint", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-appoint-follow", "source": "appoint", "target": "follow", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-follow-drove", "source": "follow", "target": "drove", "fromSide": "right", "toSide": "left", "sourceBranchId": "success" },
+        { "id": "e-follow-wait", "source": "follow", "target": "follow", "fromSide": "top", "toSide": "left", "sourceBranchId": "pending" },
+        { "id": "e-follow-archive", "source": "follow", "target": "archive", "fromSide": "top", "toSide": "right", "sourceBranchId": "fail" },
+        { "id": "e-gate-recorder", "source": "gate", "target": "recorder", "fromSide": "right", "toSide": "left", "sourceBranchId": "none" },
+        { "id": "e-gate-owner", "source": "gate", "target": "owner", "fromSide": "bottom", "toSide": "left", "sourceBranchId": "occupied" },
+        { "id": "e-recorder-follow", "source": "recorder", "target": "follow", "fromSide": "right", "toSide": "bottom", "typeId": "flow" },
+        { "id": "e-owner-follow", "source": "owner", "target": "follow", "fromSide": "right", "toSide": "bottom", "typeId": "flow" },
+        { "id": "e-online-orders", "source": "onlineOrder", "target": "orders", "fromSide": "right", "toSide": "left", "typeId": "flow" },
+        { "id": "e-orders-deposit", "source": "orders", "target": "deposit", "fromSide": "right", "toSide": "left", "typeId": "pass" }
+      ],
+      "paths": [
+        {
+          "id": "p-scan",
+          "name": "扫码留资后由 Fellow 跟进",
+          "story": "客户在展厅扫码，留下微信号，勾选了“想试驾”，但没有提交预约。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["event"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["intakeContract", "receive"], "edgeIds": ["e-event-contract", "e-contract-receive"] },
+            { "id": "s3", "nodeIds": ["quality"], "edgeIds": ["e-receive-quality"] },
+            { "id": "s4", "nodeIds": ["check"], "edgeIds": ["e-quality-check"] },
+            { "id": "s5", "nodeIds": ["identity", "merge"], "edgeIds": ["e-check-identity", "e-check-merge"] },
+            { "id": "s6", "nodeIds": ["first-call"], "edgeIds": ["e-merge-firstcall"] },
+            { "id": "s7", "nodeIds": ["fellow"], "edgeIds": ["e-firstcall-fellow"] },
+            { "id": "s8", "nodeIds": ["checkCall"], "edgeIds": ["e-fellow-checkcall"] }
+          ]
+        },
+        {
+          "id": "p-repeat",
+          "name": "跨渠道重复留资",
+          "story": "客户先在展厅扫码，又在同一时间窗口内主动到汽车平台留资。系统只保留首次扫码线索，不再派发。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["partner"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["intakeContract", "receive"], "edgeIds": ["e-partner-contract", "e-contract-receive"] },
+            { "id": "s3", "nodeIds": ["quality"], "edgeIds": ["e-receive-quality"] },
+            { "id": "s4", "nodeIds": ["check"], "edgeIds": ["e-quality-check"] },
+            { "id": "s5", "nodeIds": ["identity", "merge"], "edgeIds": ["e-check-identity", "e-check-merge"] },
+            { "id": "s6", "nodeIds": ["applyMerge"], "edgeIds": ["e-merge-applymerge"] }
+          ]
+        },
+        {
+          "id": "p-retry",
+          "name": "渠道超时重传",
+          "story": "汽车平台没有及时收到回执，重新发送了同一份资料。客户没有再次提交。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["partner"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["intakeContract", "receive"], "edgeIds": ["e-partner-contract", "e-contract-receive"] },
+            { "id": "s3", "nodeIds": ["quality"], "edgeIds": ["e-receive-quality"] },
+            { "id": "s4", "nodeIds": ["check"], "edgeIds": ["e-quality-check"] },
+            { "id": "s5", "nodeIds": ["retry"], "edgeIds": ["e-check-retry"] }
+          ]
+        },
+        {
+          "id": "p-store",
+          "name": "到店自建，本店无人跟进",
+          "story": "客户实际到店，资料已接收，未命中合并且本店无人跟进，由接待并录入的产品专家负责。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["store"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["intakeContract", "receive"], "edgeIds": ["e-store-contract", "e-contract-receive"] },
+            { "id": "s3", "nodeIds": ["quality"], "edgeIds": ["e-receive-quality"] },
+            { "id": "s4", "nodeIds": ["check"], "edgeIds": ["e-quality-check"] },
+            { "id": "s5", "nodeIds": ["identity", "merge"], "edgeIds": ["e-check-identity", "e-check-merge"] },
+            { "id": "s6", "nodeIds": ["store-intake"], "edgeIds": ["e-merge-storeintake"] },
+            { "id": "s7", "nodeIds": ["gate"], "edgeIds": ["e-storeintake-gate"] },
+            { "id": "s8", "nodeIds": ["recorder"], "edgeIds": ["e-gate-recorder"] },
+            { "id": "s9", "nodeIds": ["follow"], "edgeIds": ["e-recorder-follow"] }
+          ]
+        },
+        {
+          "id": "p-fellow-transfer",
+          "name": "Fellow 待定后转店",
+          "story": "Fellow 第一次联系时客户意向待定；再次联系后确认意向和承接门店，转给店长。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["fellow"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["checkCall"], "edgeIds": ["e-fellow-checkcall"] },
+            { "id": "s3", "nodeIds": ["checkCall"], "edgeIds": ["e-checkcall-wait"] },
+            { "id": "s4", "nodeIds": ["consult"], "edgeIds": ["e-checkcall-consult"] },
+            { "id": "s5", "nodeIds": ["manager"], "edgeIds": ["e-consult-manager"] },
+            { "id": "s6", "nodeIds": ["appoint"], "edgeIds": ["e-manager-appoint"] },
+            { "id": "s7", "nodeIds": ["follow"], "edgeIds": ["e-appoint-follow"] }
+          ]
+        },
+        {
+          "id": "p-fellow-archive",
+          "name": "Fellow 确认失败",
+          "story": "本次意向确认失败，保留用户和既往记录。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["fellow"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["checkCall"], "edgeIds": ["e-fellow-checkcall"] },
+            { "id": "s3", "nodeIds": ["archive"], "edgeIds": ["e-checkcall-archive"] }
+          ]
+        },
+        {
+          "id": "p-expert-archive",
+          "name": "产品专家确认失败",
+          "story": "产品专家确认本条线索失败，结束本条线索，而非注销用户。",
+          "steps": [
+            { "id": "s1", "nodeIds": ["manager"], "edgeIds": [] },
+            { "id": "s2", "nodeIds": ["appoint"], "edgeIds": ["e-manager-appoint"] },
+            { "id": "s3", "nodeIds": ["follow"], "edgeIds": ["e-appoint-follow"] },
+            { "id": "s4", "nodeIds": ["archive"], "edgeIds": ["e-follow-archive"] }
+          ]
+        }
+      ]
+    }
+  ]
+}
