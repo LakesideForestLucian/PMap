@@ -1,5 +1,6 @@
 import { EdgeLabelRenderer, type Edge, type EdgeProps } from '@xyflow/react';
 import { EDGE_ICON_COMPONENTS } from '../fields/FieldViews';
+import type { Emphasis } from '../model/derive';
 import type { EdgeType, Link } from '../model/types';
 import { getEdgeGeometry } from './routing';
 
@@ -7,6 +8,7 @@ export type LinkEdgeData = {
   link: Link;
   edgeType: EdgeType | undefined;
   markerId: string;
+  emphasis: Emphasis | undefined;
 };
 
 export type LinkFlowEdge = Edge<LinkEdgeData, 'link'>;
@@ -15,7 +17,7 @@ const FALLBACK_COLOR = '#1f2430';
 
 export function LinkEdgeView({ id, source, target, sourceX, sourceY, targetX, targetY, data }: EdgeProps<LinkFlowEdge>) {
   if (!data) return null;
-  const { link, edgeType, markerId } = data;
+  const { link, edgeType, markerId, emphasis } = data;
   const { path, labelX, labelY } = getEdgeGeometry({
     source: { x: sourceX, y: sourceY },
     target: { x: targetX, y: targetY },
@@ -30,19 +32,24 @@ export function LinkEdgeView({ id, source, target, sourceX, sourceY, targetX, ta
   return (
     <>
       <path
-        className="pm-wire"
+        className={emphasis ? `pm-wire pm-wire-${emphasis}` : 'pm-wire'}
         data-edge={id}
         d={path}
         fill="none"
         stroke={color}
-        strokeWidth={4}
+        strokeWidth={emphasis === 'current' ? 6 : 4}
         strokeDasharray={edgeType?.dashed ? '10 8' : undefined}
         markerEnd={`url(#${markerId})`}
       />
+      {emphasis === 'current' && (
+        <circle className="pm-wire-pulse" r="6" fill={color} stroke="#fff" strokeWidth="2">
+          <animateMotion path={path} dur="1.4s" repeatCount="indefinite" />
+        </circle>
+      )}
       {(Icon || link.label) && (
         <EdgeLabelRenderer>
           <div
-            className="pm-edge-label"
+            className={emphasis === 'dim' ? 'pm-edge-label pm-em-dim' : 'pm-edge-label'}
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`, color, borderColor: color }}
           >
             {Icon && <Icon size={14} strokeWidth={2.4} aria-label={edgeType?.name} />}

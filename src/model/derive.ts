@@ -81,6 +81,57 @@ export function getPathHighlight(path: Path): PathHighlight {
   };
 }
 
+/**
+ * 播放时每张卡、每条线的突出程度：
+ * - current：当前这一步，最突出；
+ * - walked：已经走过的步骤，次之；
+ * - path：只选了路径、没在逐步播放时，整条路径都是这一档；
+ * - dim：其余部分，变暗但仍能辨认。
+ * 没选路径时返回空表，所有元素正常显示。
+ */
+export type Emphasis = 'current' | 'walked' | 'path' | 'dim';
+
+export interface PlaybackEmphasis {
+  nodes: Map<string, Emphasis>;
+  edges: Map<string, Emphasis>;
+}
+
+export function getPlaybackEmphasis(diagram: Diagram, path: Path | undefined, stepIndex: number | null): PlaybackEmphasis {
+  const nodes = new Map<string, Emphasis>();
+  const edges = new Map<string, Emphasis>();
+  if (!path) return { nodes, edges };
+  for (const node of diagram.nodes) nodes.set(node.id, 'dim');
+  for (const link of diagram.edges) edges.set(link.id, 'dim');
+
+  const mark = (steps: Path['steps'], level: Emphasis) => {
+    for (const step of steps) {
+      step.nodeIds.forEach((id) => nodes.has(id) && nodes.set(id, level));
+      step.edgeIds.forEach((id) => edges.has(id) && edges.set(id, level));
+    }
+  };
+  if (stepIndex === null) {
+    mark(path.steps, 'path');
+  } else {
+    // 先标已走过的，再标当前步：同一张卡两步都出现时，以当前步为准。
+    mark(path.steps.slice(0, stepIndex), 'walked');
+    mark(path.steps.slice(stepIndex, stepIndex + 1), 'current');
+  }
+  return { nodes, edges };
+}
+
+/** 只含某一步的路径，用来计算「当前这一步涉及」的条目。 */
+export function getStepAsPath(path: Path, stepIndex: number): Path {
+  return { ...path, steps: path.steps.slice(stepIndex, stepIndex + 1) };
+}
+
+/** 路径里直接引用某个条目的卡片 id（按图中卡片顺序），用于「定位引用它的卡片」。 */
+export function getItemReferrers(project: Project, diagram: Diagram, path: Path, tableId: string, itemId: string): string[] {
+  const pathNodeIds = getPathHighlight(path).nodeIds;
+  return diagram.nodes
+    .filter((node) => pathNodeIds.has(node.id) && getNodeRefItemIds(project, diagram, node.id, tableId).includes(itemId))
+    .map((node) => node.id);
+}
+
 export interface TableHighlight {
   /** 被路径上的卡片直接引用的条目。 */
   litItemIds: Set<string>;

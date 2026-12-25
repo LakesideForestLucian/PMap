@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  getItemReferrers,
   getPathHighlight,
+  getPlaybackEmphasis,
+  getStepAsPath,
   getStepCandidateEdgeIds,
   getTableHighlight,
   resolveEdgeType,
@@ -129,6 +132,70 @@ describe('清单点亮和计数（F8.2–F8.4）', () => {
     const diagram = project.diagrams[0];
     const path: Path = { id: 'p2', name: '只有完成', steps: [{ id: 's1', nodeIds: ['done'], edgeIds: [] }] };
     expect(getTableHighlight(project, diagram, path, 'catalog').count).toBe(0);
+  });
+});
+
+describe('播放时的突出程度', () => {
+  const sample = loadSample();
+  const diagram = sample.diagrams[0];
+  const transfer = findPath(diagram, 'p-fellow-transfer');
+
+  it('没选路径时全部正常显示', () => {
+    const emphasis = getPlaybackEmphasis(diagram, undefined, null);
+    expect(emphasis.nodes.size).toBe(0);
+    expect(emphasis.edges.size).toBe(0);
+  });
+
+  it('整条路径：路径内为 path，其余为 dim', () => {
+    const emphasis = getPlaybackEmphasis(diagram, transfer, null);
+    expect(emphasis.nodes.get('checkCall')).toBe('path');
+    expect(emphasis.edges.get('e-checkcall-wait')).toBe('path');
+    expect(emphasis.nodes.get('event')).toBe('dim');
+    expect(emphasis.nodes.size).toBe(30);
+    expect(emphasis.edges.size).toBe(34);
+  });
+
+  it('「Fellow 待定后转店」：Fellow 跟进卡第 2、3 步都是当前步；第 3 步强调黄线，第 4 步强调绿线', () => {
+    const step2 = getPlaybackEmphasis(diagram, transfer, 1);
+    expect(step2.nodes.get('checkCall')).toBe('current');
+    expect(step2.nodes.get('fellow')).toBe('walked');
+    expect(step2.nodes.get('consult')).toBe('dim');
+
+    const step3 = getPlaybackEmphasis(diagram, transfer, 2);
+    expect(step3.nodes.get('checkCall')).toBe('current');
+    expect(step3.edges.get('e-checkcall-wait')).toBe('current');
+    expect(step3.edges.get('e-fellow-checkcall')).toBe('walked');
+
+    const step4 = getPlaybackEmphasis(diagram, transfer, 3);
+    expect(step4.edges.get('e-checkcall-consult')).toBe('current');
+    expect(step4.edges.get('e-checkcall-wait')).toBe('walked');
+    expect(step4.nodes.get('checkCall')).toBe('walked');
+    expect(step4.nodes.get('consult')).toBe('current');
+  });
+});
+
+describe('当前步涉及的条目、引用条目的卡片', () => {
+  it('单步的条目是整条路径条目的子集', () => {
+    const sample = loadSample();
+    const diagram = sample.diagrams[0];
+    for (const path of diagram.paths) {
+      const whole = getTableHighlight(sample, diagram, path, 'catalog').litItemIds;
+      path.steps.forEach((_, index) => {
+        const step = getTableHighlight(sample, diagram, getStepAsPath(path, index), 'catalog').litItemIds;
+        for (const itemId of step) expect(whole.has(itemId)).toBe(true);
+      });
+    }
+  });
+
+  it('同一条目被两张卡引用时，两张卡都能定位到', () => {
+    const sample = loadSample();
+    const diagram = sample.diagrams[0];
+    const path = findPath(diagram, 'p-fellow-transfer');
+    const item = sample.tables[0].items.find((i) => i.code === 'B08.01');
+    if (!item) throw new Error('样例里找不到 B08.01');
+    const referrers = getItemReferrers(sample, diagram, path, 'catalog', item.id);
+    expect(referrers.length).toBeGreaterThanOrEqual(2);
+    expect(referrers).toContain('checkCall');
   });
 });
 

@@ -119,6 +119,252 @@ body,
   pointer-events: none;
 }
 
+/* 播放时的三档突出：当前步 > 已走过 > 其余（变暗但仍能辨认）。 */
+.react-flow__node {
+  transition: opacity 0.25s;
+}
+
+.react-flow__node.pm-em-dim,
+.pm-edge-label.pm-em-dim {
+  opacity: 0.3;
+}
+
+.react-flow__node.pm-em-path .pm-card,
+.react-flow__node.pm-em-walked .pm-card {
+  outline: 2px solid #677380;
+}
+
+.react-flow__node.pm-em-current .pm-card {
+  outline: 4px solid #1f2430;
+  outline-offset: 3px;
+}
+
+.react-flow__node.pm-located .pm-card {
+  box-shadow: 0 0 0 6px #84caff, 0 3px 8px #16203008;
+}
+
+.pm-wire {
+  transition: opacity 0.25s;
+}
+
+.pm-wire-dim {
+  opacity: 0.2;
+}
+
+.pm-wire-walked {
+  opacity: 0.75;
+}
+
+.pm-player {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 8px;
+  max-width: min(720px, calc(100vw - 440px));
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #ffffffee;
+  box-shadow: 0 2px 10px #16203022;
+}
+
+.pm-player-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pm-player select {
+  max-width: 260px;
+  padding: 6px 8px;
+  border: 1px solid #c9ced6;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.pm-player button {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+}
+
+.pm-player button[aria-pressed='true'] {
+  background: #1f2430;
+  border-color: #1f2430;
+  color: #fff;
+}
+
+.pm-step-value {
+  min-width: 96px;
+  text-align: center;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-player-detail {
+  display: grid;
+  gap: 6px;
+}
+
+.pm-story {
+  margin: 0;
+  color: #475467;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pm-step-dots {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pm-step-dots button {
+  width: 22px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #d0d5dd;
+}
+
+.pm-step-dots button[data-walked='true'] {
+  background: #98a2b3;
+}
+
+.pm-step-dots button[aria-current='step'] {
+  background: #1f2430;
+}
+
+.pm-panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  box-shadow: 0 1px 4px #16203014;
+}
+
+.pm-panel-toggle[aria-pressed='true'] {
+  background: #1f2430;
+  border-color: #1f2430;
+  color: #fff;
+}
+
+.pm-panel {
+  position: absolute;
+  z-index: 7;
+  top: 64px;
+  right: 12px;
+  bottom: 12px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 12px #16203026;
+  overflow: hidden;
+}
+
+.pm-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 8px;
+}
+
+.pm-panel-header button {
+  display: inline-flex;
+  border: 0;
+  padding: 4px;
+}
+
+.pm-panel-summary {
+  margin: 0;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid #eaecf0;
+  color: #475467;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pm-panel-summary b {
+  color: #1f2430;
+  font-size: 15px;
+}
+
+.pm-panel > .pm-tree {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 10px 16px;
+}
+
+.pm-tree {
+  margin: 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+}
+
+.pm-panel > .pm-tree {
+  padding-left: 10px;
+}
+
+.pm-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  width: 100%;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+button.pm-item {
+  cursor: pointer;
+}
+
+.pm-item.is-lit {
+  background: #eef4ff;
+  color: #1f2430;
+  font-weight: 600;
+}
+
+.pm-item.is-current {
+  background: #1f2430;
+  color: #fff;
+}
+
+.pm-item[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #2e90fa;
+}
+
+.pm-item-code {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-item-tag,
+.pm-item-hint {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.pm-item-hint {
+  color: #2e90fa;
+}
+
 .pm-marker-defs {
   position: absolute;
 }
