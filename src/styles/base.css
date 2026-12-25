@@ -1,6 +1,16 @@
-/* 只用系统字体，离线文件不能依赖外部字体请求。 */
+/* F9.3：优先用本机的文渊圆体，没有时退回系统中文字体。只用 local()，离线文件不发字体请求。 */
+@font-face {
+  font-family: 'PMap WenYuan';
+  src: local('WenYuanRoundedSCVF'), local('WenYuan Rounded SC VF'), local('文渊圆体 VF');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --pm-font: 'PMap WenYuan', 'WenYuan Rounded SC VF', '文渊圆体 VF', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  font-family: var(--pm-font);
   color: #1f2430;
   background: #f4f5f7;
 }
@@ -9,8 +19,15 @@ body {
   margin: 0;
 }
 
+button,
+input,
+textarea,
+select {
+  font-family: var(--pm-font);
+}
+
 button {
-  font: inherit;
+  font-size: inherit;
   padding: 6px 12px;
   border: 1px solid #c9ced6;
   border-radius: 6px;

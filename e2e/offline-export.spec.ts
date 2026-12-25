@@ -25,8 +25,10 @@ test('导出的 HTML 放到空目录、断网后可以打开，且没有外部�
   });
 
   await offlinePage.goto(pathToFileURL(htmlPath).href);
-  await expect(offlinePage.getByRole('heading', { name: '八爪鱼 · 线索获取、分配与跟进' })).toBeVisible();
-  await expect(offlinePage.getByTestId('card')).toContainText('活动扫码留资');
+  await expect(offlinePage.getByText('八爪鱼 · 线索获取、分配与跟进')).toBeVisible();
+  await expect(offlinePage.locator('.pm-card')).toHaveCount(30);
+  await expect(offlinePage.locator('.pm-wire')).toHaveCount(34);
+  await expect(offlinePage.locator('[data-card="event"]')).toContainText('活动扫码留资');
   expect(externalRequests).toEqual([]);
   await offlineContext.close();
 });
