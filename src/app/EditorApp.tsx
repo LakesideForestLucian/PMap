@@ -13,6 +13,9 @@ import {
 } from '../io/fileAccess';
 import { parseProjectJson, readMinimalProject } from '../io/minimalProject';
 
+const EXPORT_NOTICE =
+  'HTML 包含整个项目，包括未在卡面显示的字段、其他专题和备注。只读不等于脱敏。\n\n确定导出吗？';
+
 interface Status {
   tone: 'ok' | 'error';
   text: string;
@@ -36,6 +39,7 @@ export function EditorApp() {
 
   const exportHtml = () =>
     run(async () => {
+      if (!window.confirm(EXPORT_NOTICE)) return '已取消导出';
       const html = buildOfflineHtml(viewerTemplate, project);
       downloadTextFile(html, toHtmlFileName(projectName), 'text/html');
       return '已发起下载离线 HTML（保存位置由浏览器决定）';
