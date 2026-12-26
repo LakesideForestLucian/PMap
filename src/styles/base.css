@@ -8,6 +8,7 @@
 }
 
 :root {
+  color-scheme: light;
   --pm-font: 'PMap WenYuan', 'WenYuan Rounded SC VF', '文渊圆体 VF', -apple-system, BlinkMacSystemFont, 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   font-family: var(--pm-font);

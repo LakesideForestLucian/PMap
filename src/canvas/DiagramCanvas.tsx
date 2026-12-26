@@ -99,6 +99,7 @@ export function DiagramCanvas({ project, diagram, emphasis, locatedNodeIds }: Di
     <>
       <ArrowMarkers edgeTypes={markers} />
       <ReactFlow
+        forceColorMode="light"
         nodes={flowNodes}
         onNodesChange={onNodesChange}
         edges={edges}
